@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Cricket Live - Live Cricket Scores, Match Results, Upcoming Matches">
+    <title>Cricket Live - Live Cricket Scores</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏏</text></svg>">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-container">
+            <div class="logo">
+                <span class="logo-icon">🏏</span>
+                <span class="logo-text">Cricket Live</span>
+            </div>
+            <nav class="nav" id="mainNav" aria-label="Main navigation">
+                <button class="nav-link active" data-tab="live" aria-label="View live matches">
+                    <span class="nav-icon">🔴</span> Live
+                </button>
+                <button class="nav-link" data-tab="upcoming" aria-label="View upcoming matches">
+                    <span class="nav-icon">📅</span> Upcoming
+                </button>
+                <button class="nav-link" data-tab="results" aria-label="View match results">
+                    <span class="nav-icon">✅</span> Results
+                </button>
+            </nav>
+            <button class="hamburger" id="hamburger" aria-label="Toggle navigation menu" aria-expanded="false">
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Live Cricket Scores</h1>
+            <p class="hero-subtitle">Real-time scores from matches around the world</p>
+            <div class="hero-indicators">
+                <span class="live-badge" id="heroLiveBadge">
+                    <span class="live-dot"></span>
+                    LIVE
+                </span>
+                <span class="last-updated" id="lastUpdated">Updated just now</span>
+            </div>
+            <div class="demo-indicator" id="demoIndicator" style="display: none;">
+                <span class="demo-badge">DEMO DATA</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Search and Filters -->
+        <div class="controls">
+            <div class="search-row">
+                <div class="search-container">
+                    <input type="search" id="searchInput" class="search-input" placeholder="Search teams or tournaments..." aria-label="Search teams or tournaments">
+                    <span class="search-icon" aria-hidden="true">🔍</span>
+                </div>
+                <div class="refresh-controls">
+                    <button class="refresh-btn" id="refreshBtn" aria-label="Refresh scores">↻ Refresh</button>
+                    <button class="auto-refresh-toggle" id="autoRefreshToggle" aria-label="Toggle auto-refresh" title="Toggle auto-refresh">
+                        <span class="auto-refresh-icon" id="autoRefreshIcon">⏸</span>
+                    </button>
+                    <span class="refresh-status" id="refreshStatus">Auto: ON</span>
+                </div>
+            </div>
+            <div class="filters" id="filtersContainer">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="t20">T20</button>
+                <button class="filter-btn" data-filter="odi">ODI</button>
+                <button class="filter-btn" data-filter="test">Test</button>
+                <button class="filter-btn" data-filter="international">International</button>
+                <button class="filter-btn" data-filter="domestic">Domestic</button>
+            </div>
+        </div>
+
+        <!-- Tabs Content -->
+        <div class="tabs-content">
+            <!-- Live Matches Tab -->
+            <div class="tab-panel active" id="livePanel">
+                <div class="matches-grid" id="liveMatches"></div>
+            </div>
+
+            <!-- Upcoming Matches Tab -->
+            <div class="tab-panel" id="upcomingPanel">
+                <div class="matches-grid" id="upcomingMatches"></div>
+            </div>
+
+            <!-- Results Tab -->
+            <div class="tab-panel" id="resultsPanel">
+                <div class="matches-grid" id="resultsMatches"></div>
+            </div>
+        </div>
+
+        <!-- Error Message -->
+        <div class="error-message" id="errorMessage" style="display: none;">
+            <div class="error-icon">⚠️</div>
+            <p>Unable to update live scores</p>
+            <button class="retry-btn" id="retryBtn">Retry</button>
+        </div>
+    </main>
+
+    <!-- Match Details Modal -->
+    <div class="modal-overlay" id="matchModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal">
+            <button class="modal-close" id="modalClose" aria-label="Close match details">&times;</button>
+            <div class="modal-header">
+                <h2 id="modalTitle">Match Details</h2>
+                <span class="modal-tournament" id="modalTournament"></span>
+            </div>
+            <div class="modal-body" id="modalBody"></div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <span class="footer-logo">🏏 Cricket Live</span>
+                <p>Live scores powered by SportScore API</p>
+            </div>
+            <div class="footer-links">
+                <a href="#" class="footer-link">About</a>
+                <a href="#" class="footer-link">Privacy</a>
+                <a href="https://github.com" class="footer-link" target="_blank" rel="noopener">GitHub</a>
+            </div>
+            <div class="footer-copyright">
+                <p>&copy; 2026 Cricket Live. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
